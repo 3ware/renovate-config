@@ -24,13 +24,13 @@ The default preset applies the following policies:
 ### Package Rules
 
 - GitHub Actions are flagged as abandoned after two years without a release.
-- Minor, patch, pin, pinDigest and digest updates are grouped by manager, labelled `auto-merge`, and use the `build(<manager>): ` commit prefix.
+- Minor, patch, pin, pinDigest and digest updates are grouped by manager, labelled `auto-merge`, and use the `build(<manager>): ` commit prefix. Updates in `reusable-*.yaml` files are excluded from this rule. See the [3ware reusable workflows rule](#3ware-reusable-workflows).
 - Major updates are labelled `review-required` and use the `build(<manager>)!: ` commit prefix with the dependency name as the topic.
 - GitHub Actions updates, including majors, use the `ci(actions): ` commit prefix.
 - `github/gh-actions-lock` updates are labelled `github-actions` instead of the regex manager name and use the `ci(actions): ` commit prefix.
 - `tflint-plugin` updates use the `chore(<manager>): ` commit prefix.
 - `ghcr.io/terrateamio/action` updates do not have a minimum release age and are raised at any time.
-- `3ware/**` workflow updates in the `3ware reusable workflows` group do not have minimum release age and are raised at any time.
+- <a id="3ware-reusable-workflows"></a>`3ware/**` workflow updates in the `3ware reusable workflows` group do not have minimum release age and are raised at any time.
 
 ## Requirements
 
