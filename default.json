@@ -67,7 +67,7 @@
       "commitMessagePrefix": "chore(tflint): "
     },
     {
-      "description": "Force immediate updates for 3ware reusable workflows",
+      "description": "Immediate updates for 3ware reusable workflows; review labels unchanged (majors still need review)",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["workflow"],
       "matchPackageNames": ["3ware/**"],
