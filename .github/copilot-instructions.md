@@ -1,0 +1,32 @@
+# Renovate Configuration Preset
+
+This repository holds the shared [Renovate](https://docs.renovatebot.com) preset for the `3ware` GitHub organisation. The preset is defined in `default.json` and is consumed by repositories that extend `local>3ware/renovate-config`. Changes can affect dependency updates across the organisation, so keep them deliberate, minimal, and consistent with the documented policy.
+
+## Tech stack
+
+- Renovate shared preset in `default.json`, using Renovate's JSON configuration format.
+- [Trunk](https://trunk.io) Code Quality (CLI 1.25.0), configured to validate `default.json` with the `renovate-preset` linter.
+- GitHub Actions for CI and release automation.
+- `.github/README.md` documents the preset's behaviour and how consuming repositories use it.
+
+## Guidelines
+
+- Treat `default.json` as organisation-wide policy. Before changing behaviour, inspect the existing preset and explain non-obvious settings with a concise comment or description.
+- Check configuration options and matchers against the [Renovate documentation](https://docs.renovatebot.com/configuration-options/); do not add unsupported or speculative settings.
+- Keep `.github/README.md` in sync with changes to the preset, including package rules and their effects.
+- Run `trunk check default.json` to validate preset changes. Use `trunk fmt default.json` to apply configured formatting when needed.
+- Follow `.editorconfig`: 2-space indentation, LF line endings and a final newline.
+- Use British English spelling.
+
+## Project structure
+
+- `default.json`: the shared Renovate preset.
+- `.github/renovate.json`: extends this preset for Renovate's own repository maintenance; it is not the shared preset.
+- `.github/README.md`: explains the preset's behaviour, requirements and usage.
+- `.trunk/trunk.yaml`: configures Trunk, including validation of `default.json`.
+
+## Resources
+
+- [Renovate configuration options](https://docs.renovatebot.com/configuration-options/)
+- [Renovate configuration presets](https://docs.renovatebot.com/config-presets/)
+- Run `trunk check default.json` after changing the preset; Trunk is also run in the pull-request lint workflow.
