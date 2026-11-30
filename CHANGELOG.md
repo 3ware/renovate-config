@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.6.0](https://github.com/3ware/renovate-config/compare/v1.5.0...v1.6.0) (2026-11-30)
+
+
+### Features
+
+* **renovate:** Add package rule for 3ware workflows ([#15](https://github.com/3ware/renovate-config/issues/15)) ([1c16047](https://github.com/3ware/renovate-config/commit/1c16047ac90aaa90e4508b10a6480bf0e47fbc11))
+
+
+### Bug Fixes
+
+* **renovate:** Use 'tflint' as commit message scope for tflint-plugin ([cf34451](https://github.com/3ware/renovate-config/commit/cf344510439a0e2c28f911c32953ba0347dc593e))
+
 ## [1.5.0](https://github.com/3ware/renovate-config/compare/v1.4.0...v1.5.0) (2026-11-25)
 
 
