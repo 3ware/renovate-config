@@ -67,6 +67,16 @@
       "commitMessagePrefix": "chore(tflint): "
     },
     {
+      "description": "Force immediate updates for 3ware reusable workflows",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["workflow"],
+      "matchPackageNames": ["3ware/**"],
+      "minimumReleaseAge": "0 days",
+      "groupName": "3ware reusable workflows",
+      "groupSlug": "3ware-reusable-workflows",
+      "schedule": ["at any time"]
+    },
+    {
       "description": "Force immediate updates for terrateamio GitHub Action",
       "matchManagers": ["github-actions"],
       "matchDepNames": ["ghcr.io/terrateamio/action"],
