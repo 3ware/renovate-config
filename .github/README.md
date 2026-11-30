@@ -29,7 +29,8 @@ The default preset applies the following policies:
 - GitHub Actions updates, including majors, use the `ci(actions): ` commit prefix.
 - `github/gh-actions-lock` updates are labelled `github-actions` instead of the regex manager name and use the `ci(actions): ` commit prefix.
 - `tflint-plugin` updates use the `chore(<manager>): ` commit prefix.
-- `ghcr.io/terrateamio/action` updates have no minimum release age and are raised at any time.
+- `ghcr.io/terrateamio/action` updates do not have a minimum release age and are raised at any time.
+- `3ware/**` workflow updates in the `3ware reusable workflows` group do not have minimum release age and are raised at any time.
 
 ## Requirements
 
