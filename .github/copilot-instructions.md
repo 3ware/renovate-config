@@ -29,4 +29,3 @@ This repository holds the shared [Renovate](https://docs.renovatebot.com) preset
 
 - [Renovate configuration options](https://docs.renovatebot.com/configuration-options/)
 - [Renovate configuration presets](https://docs.renovatebot.com/config-presets/)
-- Run `trunk check default.json` after changing the preset; Trunk is also run in the pull-request lint workflow.
