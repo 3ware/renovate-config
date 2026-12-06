@@ -16,7 +16,17 @@ This repository holds the shared [Renovate](https://docs.renovatebot.com) preset
 - Keep `.github/README.md` in sync with changes to the preset, including package rules and their effects.
 - Run `trunk check default.json` to validate preset changes. Use `trunk fmt default.json` to apply configured formatting when needed.
 - Follow `.editorconfig`: 2-space indentation, LF line endings and a final newline.
-- Use British English spelling.
+- Use British English spelling and grammar.
+
+### Code Ownership
+
+- CODEOWNERS assigns `@3ware/repo-maintainers` by default, with explicit exceptions for paths without a designated owner.
+- Keep the paths without a designated code owner in CODEOWNERS and the PR Check `path-filters` list in sync.
+
+### Linting and Formatting
+
+- Keep repo-specific linter configs in `.trunk/configs/`, rather than the repository root.
+- For linters shared by Trunk and CodeRabbit, keep CodeRabbit’s tool disabled where Trunk owns the corresponding check.
 
 ## Project structure
 
