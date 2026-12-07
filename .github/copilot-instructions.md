@@ -21,7 +21,7 @@ This repository holds the shared [Renovate](https://docs.renovatebot.com) preset
 ### Code Ownership
 
 - CODEOWNERS assigns `@3ware/repo-maintainers` by default, with explicit exceptions for paths without a designated owner.
-- Keep the paths without a designated code owner in CODEOWNERS and the PR Check `path-filters` list in sync.
+- Keep the paths without a designated code owner in CODEOWNERS and the PR Check `path-filters` list in sync - with the exception of `.github/workflows/pull-request-ci.yaml`.
 
 ### Linting and Formatting
 
