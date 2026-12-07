@@ -23,6 +23,7 @@ jobs:
       auto-approve-path-filters: >
         .github/gh-actions-lock.version,
         .github/workflows/actions-lockfile-check.yaml,
+        .github/workflows/actions.lock,
         .github/workflows/lint.yaml,
         .github/workflows/pull-request-ci.yaml,
         .github/workflows/release.yaml,
