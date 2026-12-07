@@ -4,8 +4,6 @@
   "dependencyDashboard": {
     "autoclose": true
   },
-  // gh actions-lock pins SHAs in actions.lock; workflows keep version tags
-  "ignorePresets": ["helpers:pinGitHubActionDigests"],
   "labels": ["{{manager}}"],
   "minimumReleaseAge": "14 days",
   "reviewersFromCodeOwners": true,
@@ -15,7 +13,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Custom manager for gh actions-lock version updates",
+      "description": "Custom manager for gh actions-lock CLI version used by the pre-commit hook",
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "github/gh-actions-lock",
       "managerFilePatterns": ["/^\\.github/gh-actions-lock\\.version$/"],
@@ -35,11 +33,22 @@
       "description": "Non-major version updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
       // Reusable workflows are excluded: updates need manual review, so no auto-merge label or grouping
-      "matchFileNames": ["!.github/workflows/reusable-*.yaml"],
+      "matchFileNames": [
+        "!.github/workflows/reusable-*.yaml",
+        "!.github/workflows/reusable-*.yml"
+      ],
       "groupName": "{{manager}} non-major dependencies",
       "groupSlug": "{{manager}}-minor-patch",
       "addLabels": ["auto-merge"],
       "commitMessagePrefix": "build({{manager}}): "
+    },
+    {
+      "description": "Dependencies of reusable workflows always require review",
+      "matchFileNames": [
+        ".github/workflows/reusable-*.yaml",
+        ".github/workflows/reusable-*.yml"
+      ],
+      "addLabels": ["review-required"]
     },
     {
       "description": "Major version updates",
@@ -54,12 +63,51 @@
       "commitMessagePrefix": "ci(actions): "
     },
     {
-      "description": "Version updates for gh actions-lock",
+      "description": "Labels and commit prefix for all gh-actions-lock updates (action and CLI version file)",
       "matchDepNames": ["github/gh-actions-lock"],
+      // Reusable workflows are excluded: updates need manual review, so no auto-merge label or grouping
+      "matchFileNames": [
+        "!.github/workflows/reusable-*.yaml",
+        "!.github/workflows/reusable-*.yml"
+      ],
       // Override the custom.regex manager label
       "labels": ["github-actions"],
       "addLabels": ["{{#if isMajor}}review-required{{else}}auto-merge{{/if}}"],
       "commitMessagePrefix": "ci(actions): "
+    },
+    {
+      "description": "Action: only consider verify/vX.Y.Z tags; updates follow the verified action releases",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["github/gh-actions-lock"],
+      "overrideDatasource": "github-tags",
+      "versioning": "regex:^verify/v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      // Renovate puts every update with the same groupName into one branch and PR. The CLI rule below
+      // sets the same groupName, so both land in one PR when they resolve to the same new version
+      "description": "Action: group with the CLI version file (see below)",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["github/gh-actions-lock"],
+      // Reusable workflows are excluded from the group so that 'auto-merge' from other workflows cannot leak into their PR
+      "matchFileNames": [
+        "!.github/workflows/reusable-*.yaml",
+        "!.github/workflows/reusable-*.yml"
+      ],
+      "groupName": "gh-actions-lock",
+      "groupSlug": "gh-actions-lock"
+    },
+    {
+      // The regex manager above looks up GitHub releases, which can differ from the verify/vX.Y.Z tags used by the action.
+      // This switches it to the same tags (stripping the 'verify/' prefix to leave vX.Y.Z), so the CLI only moves to
+      // versions that also exist as a verified action tag, then groups it with the action
+      "description": "CLI version file: use verify/vX.Y.Z tags as the version source and group with the action",
+      "matchManagers": ["custom.regex"],
+      "matchFileNames": [".github/gh-actions-lock.version"],
+      "matchPackageNames": ["github/gh-actions-lock"],
+      "overrideDatasource": "github-tags",
+      "extractVersion": "^verify/(?<version>v\\d+\\.\\d+\\.\\d+)$",
+      "groupName": "gh-actions-lock",
+      "groupSlug": "gh-actions-lock"
     },
     {
       "description": "Set commit message prefix for tflint-plugin updates",

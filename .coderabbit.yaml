@@ -4,5 +4,9 @@ knowledge_base:
     enabled: true
 reviews:
   path_filters:
+    - .github/CODEOWNERS
     - .github/README.md
+    - .github/workflows/pull-request-ci.yaml
+    - .trunk/trunk.yaml
+    - .coderabbit.yaml
     - default.json
