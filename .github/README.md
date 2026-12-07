@@ -12,7 +12,6 @@ The default preset applies the following policies:
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `extends`                       | Enables Renovate's `config:best-practices` preset.                                                                                                                                                                               |
 | `dependencyDashboard.autoclose` | Automatically closes the Dependency Dashboard when no outstanding updates remain.                                                                                                                                                |
-| `ignorePresets`                 | Disables `helpers:pinGitHubActionDigests`; workflows keep version tags and `gh actions-lock` pins SHAs in `actions.lock`. Digest pinning for other managers, such as Docker, still applies.                                      |
 | `labels`                        | Labels pull requests with the dependency manager name, such as `github-actions`.                                                                                                                                                 |
 | `minimumReleaseAge`             | Waits 14 days after a release before proposing an update; reduces risk of updating to a compromised or broken release.                                                                                                           |
 | `reviewersFromCodeOwners`       | Requests reviews from the code owners of the changed files in `CODEOWNERS`.                                                                                                                                                      |
@@ -24,11 +23,11 @@ The default preset applies the following policies:
 ### Package Rules
 
 - GitHub Actions are flagged as abandoned after two years without a release.
-- Minor, patch, pin, pinDigest and digest updates are grouped by manager, labelled `auto-merge`, and use the `build(<manager>): ` commit prefix. Updates in `reusable-*.yaml` and `reusable-*.yml` files are excluded from this rule. See the [3ware reusable workflows rule](#3ware-reusable-workflows).
-- Dependencies in `reusable-*.yaml` and `reusable-*.yml` files are always labelled `review-required`.
+- Minor, patch, pin, pinDigest and digest updates are grouped by manager, labelled `auto-merge`, and use the `build(<manager>): ` commit prefix. Updates in reusable workflows (`.github/workflows/reusable-*.yaml` and `.yml`) and composite actions (`.github/actions/**/action.yaml` and `.yml`) are excluded from this rule. See the [3ware reusable workflows rule](#3ware-reusable-workflows).
+- Dependencies in reusable workflows and composite actions are always labelled `review-required`.
 - Major updates are labelled `review-required` and use the `build(<manager>)!: ` commit prefix with the dependency name as the topic.
 - GitHub Actions updates, including majors, use the `ci(actions): ` commit prefix.
-- `github/gh-actions-lock` updates (outside reusable workflows) are labelled `github-actions` instead of the regex manager name, use the `ci(actions): ` commit prefix, and are labelled `review-required` for majors or `auto-merge` otherwise.
+- `github/gh-actions-lock` updates (outside reusable workflows and composite actions) are labelled `github-actions` instead of the regex manager name, use the `ci(actions): ` commit prefix, and are labelled `review-required` for majors or `auto-merge` otherwise.
 - The `github/gh-actions-lock` action only considers `verify/vX.Y.Z` tags. The CLI version in `.github/gh-actions-lock.version` uses the same tags (with the `verify/` prefix stripped), so it only moves to versions that exist as a verified action tag. Both are grouped as `gh-actions-lock` and land in one PR when they resolve to the same version.
 - `tflint-plugin` updates use the `chore(<manager>): ` commit prefix.
 - `ghcr.io/terrateamio/action` updates do not have a minimum release age and are raised at any time.
