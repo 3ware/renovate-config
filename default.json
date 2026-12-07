@@ -32,10 +32,12 @@
     {
       "description": "Non-major version updates",
       "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
-      // Reusable workflows are excluded: updates need manual review, so no auto-merge label or grouping
+      // Reusable workflows and composite actions are excluded: updates need manual review, so no auto-merge label or grouping
       "matchFileNames": [
         "!.github/workflows/reusable-*.yaml",
-        "!.github/workflows/reusable-*.yml"
+        "!.github/workflows/reusable-*.yml",
+        "!.github/actions/**/action.yaml",
+        "!.github/actions/**/action.yml"
       ],
       "groupName": "{{manager}} non-major dependencies",
       "groupSlug": "{{manager}}-minor-patch",
@@ -43,10 +45,12 @@
       "commitMessagePrefix": "build({{manager}}): "
     },
     {
-      "description": "Dependencies of reusable workflows always require review",
+      "description": "Dependencies of reusable workflows and composite actions always require review",
       "matchFileNames": [
         ".github/workflows/reusable-*.yaml",
-        ".github/workflows/reusable-*.yml"
+        ".github/workflows/reusable-*.yml",
+        ".github/actions/**/action.yaml",
+        ".github/actions/**/action.yml"
       ],
       "addLabels": ["review-required"]
     },
@@ -65,10 +69,12 @@
     {
       "description": "Labels and commit prefix for all gh-actions-lock updates (action and CLI version file)",
       "matchDepNames": ["github/gh-actions-lock"],
-      // Reusable workflows are excluded: updates need manual review, so no auto-merge label or grouping
+      // Reusable workflows and composite actions are excluded: updates need manual review, so no auto-merge label or grouping
       "matchFileNames": [
         "!.github/workflows/reusable-*.yaml",
-        "!.github/workflows/reusable-*.yml"
+        "!.github/workflows/reusable-*.yml",
+        "!.github/actions/**/action.yaml",
+        "!.github/actions/**/action.yml"
       ],
       // Override the custom.regex manager label
       "labels": ["github-actions"],
@@ -88,10 +94,12 @@
       "description": "Action: group with the CLI version file (see below)",
       "matchManagers": ["github-actions"],
       "matchPackageNames": ["github/gh-actions-lock"],
-      // Reusable workflows are excluded from the group so that 'auto-merge' from other workflows cannot leak into their PR
+      // Reusable workflows and composite actions are excluded from the group so that 'auto-merge' from other workflows cannot leak into their PR
       "matchFileNames": [
         "!.github/workflows/reusable-*.yaml",
-        "!.github/workflows/reusable-*.yml"
+        "!.github/workflows/reusable-*.yml",
+        "!.github/actions/**/action.yaml",
+        "!.github/actions/**/action.yml"
       ],
       "groupName": "gh-actions-lock",
       "groupSlug": "gh-actions-lock"
