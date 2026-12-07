@@ -2,8 +2,8 @@ name: Trunk Upgrade
 
 on:
   schedule:
-    # On the first day of every month @ 8am
-    - cron: 0 8 1 * *
+    # Weekly schedule: every Tuesday at 8am
+    - cron: 0 8 * * 2
 
 permissions: {}
 
