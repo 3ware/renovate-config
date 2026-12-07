@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.7.0](https://github.com/3ware/renovate-config/compare/v1.6.0...v1.7.0) (2026-12-07)
+
+
+### Features
+
+* **renovate:** Add packageRules for GitHub Actions ([#19](https://github.com/3ware/renovate-config/issues/19)) ([8f80d1b](https://github.com/3ware/renovate-config/commit/8f80d1b2a19f98c3126cfcbd0167b7d8f4ce81ba))
+
+
+### Bug Fixes
+
+* **renovate:** Exclude composite actions from auto-merge ([#23](https://github.com/3ware/renovate-config/issues/23)) ([1f5802c](https://github.com/3ware/renovate-config/commit/1f5802cdbaf8e8aa05f56ba33748a5bce881823e))
+
 ## [1.6.0](https://github.com/3ware/renovate-config/compare/v1.5.0...v1.6.0) (2026-11-30)
 
 
