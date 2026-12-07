@@ -17,7 +17,7 @@ jobs:
       pull-requests: write # Required by the reusable PR checks workflow
       # TODO: Reusable workflows still require pinning to a SHA
       # https://github.com/github/gh-actions-lock/issues/179
-    uses: 3ware/workflows/.github/workflows/reusable-pr-checks.yaml@2f4332c1207a01e141bfbbcc94d19d1d65fd0f9f # v7.0.0
+    uses: 3ware/workflows/.github/workflows/reusable-pr-checks.yaml@b4f66cd5f030981367ee39391f938bfd7dad7775 # v7.1.0
     with:
       auto-approve-allowed-authors: 3ware[bot], renovate[bot]
       auto-approve-path-filters: >
