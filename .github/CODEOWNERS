@@ -6,6 +6,7 @@
 # pull-request-ci.yaml is deliberately in auto-approve-path-filters but has an owner: the filter keeps the approval job green; CODEOWNER review prevents auto-merge.
 /.github/gh-actions-lock.version
 /.github/workflows/actions-lockfile-check.yaml
+/.github/workflows/actions.lock
 /.github/workflows/lint.yaml
 /.github/workflows/release.yaml
 /.github/workflows/scheduled.yaml
