@@ -14,7 +14,6 @@ This repository holds the shared [Renovate](https://docs.renovatebot.com) preset
 - Treat `default.json` as organisation-wide policy. Before changing behaviour, inspect the existing preset and explain non-obvious settings with a concise comment or description.
 - Check configuration options and matchers against the [Renovate documentation](https://docs.renovatebot.com/configuration-options/); do not add unsupported or speculative settings.
 - Keep `.github/README.md` in sync with changes to the preset, including package rules and their effects.
-- Run `trunk check default.json` to validate preset changes. Use `trunk fmt default.json` to apply configured formatting when needed.
 - Follow `.editorconfig`: 2-space indentation, LF line endings and a final newline.
 - Use British English spelling and grammar.
 
@@ -25,6 +24,7 @@ This repository holds the shared [Renovate](https://docs.renovatebot.com) preset
 
 ### Linting and Formatting
 
+- Run `trunk check` to validate preset changes. Use `trunk fmt` to apply configured formatting when needed. The trunk executable is at `.trunk/tools/trunk` if it is not on `PATH`.
 - Keep repo-specific linter configs in `.trunk/configs/`, rather than the repository root.
 - For linters shared by Trunk and CodeRabbit, keep CodeRabbit’s tool disabled where Trunk owns the corresponding check.
 
