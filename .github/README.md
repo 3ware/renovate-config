@@ -17,7 +17,7 @@ The default preset applies the following policies:
 | `reviewersFromCodeOwners`       | Requests reviews from the code owners of the changed files in `CODEOWNERS`.                                                                                                                                                      |
 | `terraform.enabled`             | Disables Renovate's Terraform manager. Terraform / OpenTofu updates are made at the discretion of the local repository administrator.                                                                                            |
 | `customManagers`                | Uses a regex manager to update the `vX.Y.Z` version in `.github/gh-actions-lock.version` (the CLI version used by the pre-commit hook) for `github/gh-actions-lock`. See [Package Rules](#package-rules) for the version source. |
-| `schedule`                      | Creates update branches between 19:00 Sunday and 08:59 Monday (UTC).                                                                                                                                                             |
+| `schedule`                      | Creates update branches between 00:00 and 15:59 (UTC) on the first day of each month.                                                                                                                                            |
 | `vulnerabilityAlerts`           | Labels vulnerability fixes `security`. Renovate raises these outside the schedule and without the minimum release age.                                                                                                           |
 
 ### Package Rules

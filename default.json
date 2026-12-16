@@ -140,7 +140,7 @@
       "schedule": ["at any time"]
     }
   ],
-  "schedule": ["* 19-23 * * 0", "* 0-8 * * 1"],
+  "schedule": ["* 0-15 1 * *"],
   "vulnerabilityAlerts": {
     "addLabels": ["security"]
   }
