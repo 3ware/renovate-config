@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/3ware/renovate-config/compare/v1.7.0...v1.8.0) (2026-12-17)
+
+
+### Features
+
+* **renovate:** Update schedule to monthly ([1179a44](https://github.com/3ware/renovate-config/commit/1179a4496d26b2f6e47b7c1c18f605f20307c865))
+
 ## [1.7.0](https://github.com/3ware/renovate-config/compare/v1.6.0...v1.7.0) (2026-12-07)
 
 
